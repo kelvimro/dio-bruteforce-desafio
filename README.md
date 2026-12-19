@@ -1,63 +1,80 @@
-# Laboratório de Segurança: Simulação de Auditoria de Credenciais em Ambiente Controlado
+# GuardAI: Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades
 
-Projeto desenvolvido como parte do **Bootcamp de Cibersegurança da DIO**, com o objetivo de documentar um laboratório prático em ambiente isolado para compreender riscos associados a credenciais fracas e aplicar medidas de mitigação e defesa.
+Projeto desenvolvido como parte do **Bootcamp de Cibersegurança da DIO**, com o objetivo de especializar o **DIO Agent** (baseado em `digitalinnovationone/dio-agent`) para atuar como um mentor de cibersegurança capaz de conduzir análises de vulnerabilidades de forma estruturada e defensiva.
 
-> **Aviso Legal e Ético:** Todo o conteúdo deste repositório tem finalidade estritamente educacional e foi concebido para execução exclusiva em ambiente de laboratório local, isolado e autorizado (máquinas virtuais em rede *Host-Only*).
-
----
-
-## 1. Objetivo
-
-- Compreender o funcionamento de testes de força bruta e *password spraying* em serviços comuns (FTP, aplicações Web e SMB).
-- Documentar a configuração de um laboratório seguro com máquinas virtuais.
-- Identificar vulnerabilidades ligadas à autenticação fraca e propor controles defensivos eficazes.
+> **Aviso Educacional e Ético:** Todo o conteúdo deste projeto tem finalidade estritamente educacional e foi testado exclusivamente em código e cenários próprios de laboratório, com foco em práticas defensivas e aprendizado seguro.
 
 ---
 
-## 2. Configuração do Ambiente de Laboratório
+## 1. Especialização do Agente e Motivação
 
-O ambiente foi estruturado no **VirtualBox** utilizando uma rede isolada (**Host-Only / Rede Interna**), garantindo que nenhum tráfego saia para redes externas:
+Por padrão, agentes genéricos costumam responder diretamente com comandos ou trechos prontos sem entender o ambiente envolvido. Neste desafio, o agente foi especializado apenas por meio de arquivos Markdown — sem treinamento de modelo — para atuar como um profissional de segurança:
 
-| Máquina Virtual | Sistema / Função | Rede |
+- **Coleta de contexto antes de agir:** o agente faz perguntas sobre o ambiente, exposição e objetivo antes de recomendar qualquer ação.
+- **Avaliação estruturada de risco:** analisa **impacto**, **probabilidade** e **severidade** com base em fundamentos de segurança.
+- **Postura defensiva e didática:** orienta a correção e a mitigação de falhas em vez de apenas fornecer respostas prontas.
+
+---
+
+## 2. Arquivos Criados e Alterados
+
+A especialização foi estruturada sobre a base do repositório `dio-agent` com os seguintes arquivos:
+
+| Arquivo | Ação | Descrição |
 | :--- | :--- | :--- |
-| **VM 1 (Auditoria)** | Kali Linux (ferramentas de análise e auditoria) | Host-Only (`192.168.0.x`) |
-| **VM 2 (Alvo Controlado)** | Metasploitable 2 / DVWA (ambiente intencionalmente vulnerável para treino) | Host-Only (`192.168.0.y`) |
-
-### Etapas de Preparação
-1. Instalação do VirtualBox e criação de uma interface de rede *Host-Only*.
-2. Importação das imagens do **Kali Linux** e do **Metasploitable 2**.
-3. Validação da conectividade local entre as duas VMs com `ping` e reconhecimento inicial de portas abertas no laboratório com `nmap`.
+| `skills/vulnerability-analysis/SKILL.md` | Criado | Define o roteiro da skill (`name` e `description`), regras defensivas e etapas que o agente deve seguir para analisar vulnerabilidades. |
+| `skills/vulnerability-analysis/README.md` | Criado | Documentação voltada para humanos explicando o propósito, o funcionamento e os exemplos de uso da skill. |
+| `agent/knowledge/security-basics.md` | Criado | Base de conhecimento com conceitos essenciais: vulnerabilidade, ameaça, risco, tríade **CID** (Confidencialidade, Integridade e Disponibilidade) e boas práticas defensivas. |
+| `agent/persona.md` | Alterado | Adição de diretrizes de comportamento para que o agente atue como mentor de cibersegurança e AppSec, priorizando perguntas de contexto. |
+| `AGENTS.md` | Alterado | Inclusão da skill `vulnerability-analysis` na tabela de skills disponíveis, indicando quando o agente deve acioná-la. |
 
 ---
 
-## 3. Cenários Estudados
+## 3. Como Rodar o Agente no Harness
 
-Os testes práticos do desafio abordam três superfícies comuns de autenticação em ambientes corporativos e de laboratório:
+Para executar o agente localmente utilizando o **Hermes** pelo terminal (como no VS Code):
 
-### 3.1 Serviço FTP
-- **Contexto:** O protocolo FTP tradicional trafega credenciais em texto claro e frequentemente aceita múltiplas tentativas consecutivas sem bloqueio.
-- **Abordagem no laboratório:** Uso de listas simples de usuários e senhas didáticas (`wordlists/users.txt` e `wordlists/passwords.txt`) contra o serviço FTP do Metasploitable 2 para verificar a exposição de credenciais padrão.
-- **Validação:** Confirmação de acesso controlado utilizando apenas as credenciais padrão do laboratório.
-
-### 3.2 Formulário Web (DVWA)
-- **Contexto:** Aplicações web sem controle de tentativas (*rate limiting*) ou CAPTCHA ficam expostas a testes automatizados de login.
-- **Abordagem no laboratório:** Análise do formulário de autenticação da aplicação educacional **DVWA (Damn Vulnerable Web Application)** no nível *Low*, observando como a ausência de proteções facilita a validação automatizada de credenciais fracas.
-
-### 3.3 Serviço SMB e Enumeração de Usuários
-- **Contexto:** Compartilhamentos SMB mal configurados podem permitir a identificação de contas válidas e testes de senhas comuns (*password spraying*).
-- **Abordagem no laboratório:** Verificação dos usuários existentes no ambiente controlado e análise do impacto do uso de senhas repetidas ou fracas em serviços de rede interna.
+1. Instale o **Hermes** seguindo a documentação oficial indicada no repositório base (`digitalinnovationone/dio-agent`).
+2. Clone ou baixe este repositório em sua máquina local:
+   ```bash
+   git clone <url-do-repositorio>
+   cd <pasta-do-repositorio>
+   ```
+3. Abra o terminal **diretamente na pasta raiz do projeto** (para que o harness reconheça o `AGENTS.md`, a persona, os arquivos de conhecimento e as skills) e inicie o agente:
+   ```bash
+   hermes
+   ```
 
 ---
 
-## 4. Medidas de Mitigação e Prevenção
+## 4. Testes e Validações em Laboratório
 
-A principal lição do laboratório é como defender sistemas contra tentativas automatizadas de adivinhação de credenciais:
+### 4.1 Análise e Mitigação de SQL Injection (`app.py`)
+- **Cenário vulnerável:** Criação de um arquivo `app.py` simples simulando um fluxo de login que concatenava diretamente a entrada do usuário na consulta SQL.
+- **Análise do agente:** Atuando como especialista em AppSec, o agente identificou a falha de **SQL Injection**, explicou o vetor de exploração, relacionou à técnica do **MITRE ATT&CK (T1190 - Exploit Public-Facing Application)** e propôs a reescrita segura.
+- **Correção e revalidação:** O código foi ajustado para utilizar **consultas parametrizadas** (*prepared statements*) e submetido a uma nova análise, confirmando a mitigação da vulnerabilidade.
 
-1. **Políticas de Senhas Fortes:** Exigir comprimento mínimo adequado, complexidade e proibir o uso de senhas padrão ou presentes em listas conhecidas.
-2. **Autenticação Multifator (MFA):** Adicionar uma segunda camada de verificação impede o acesso mesmo que a senha seja comprometida.
-3. **Bloqueio de Conta e *Rate Limiting*:** Limitar o número de tentativas falhas por IP ou usuário em um intervalo de tempo (ex.: uso de **Fail2Ban**, WAF ou políticas de *account lockout*).
-4. **Substituição de Protocolos Inseguros:** Desativar FTP tradicional e priorizar protocolos criptografados como **SFTP** ou **FTPS**; manter SMB atualizado e restrito à rede interna necessária.
-5. **Monitoramento e Alertas:** Centralizar logs de autenticação (SIEM) para detectar rapidamente picos de falhas de login e agir de forma preventiva.
-6. **Princípio do Menor Privilégio:** Desabilitar contas padrão, limitar permissões de usuários e manter apenas os serviços estritamente necessários expostos.
+### 4.2 Cenário de Infraestrutura de Laboratório
+- **Cenário testado:** Simulação de conversa descrevendo um servidor **Ubuntu de laboratório exposto à internet**.
+- **Comportamento validado:** Seguindo a nova skill e persona, o agente não sugeriu comandos imediatos; primeiro questionou o contexto (serviços ativos, portas expostas, regras de firewall e finalidade do servidor) para então orientar a análise de risco e o endurecimento (*hardening*).
 
 ---
+
+## 5. Melhoria Implementada
+
+Como evolução adicional ao roteiro base, foi adotada a **padronização do formato de saída da análise de vulnerabilidades**. Com isso, todas as análises conduzidas pela skill seguem uma mesma estrutura objetiva:
+
+1. **Contexto do Cenário**
+2. **Impacto** (considerando a tríade CID)
+3. **Probabilidade**
+4. **Severidade** (Baixa, Média, Alta ou Crítica)
+5. **Recomendações de Correção e Mitigação**
+
+Essa padronização facilita a leitura, a documentação e a comparação entre diferentes cenários avaliados no laboratório.
+
+---
+
+## 6. Referências
+
+- Repositório Base: [digitalinnovationone/dio-agent](https://github.com/digitalinnovationone/dio-agent)
+- [MITRE ATT&CK Framework](https://attack.mitre.org/)

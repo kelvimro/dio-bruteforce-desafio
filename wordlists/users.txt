@@ -1,5 +1,0 @@
-msfadmin
-admin
-user
-test
-postgres
